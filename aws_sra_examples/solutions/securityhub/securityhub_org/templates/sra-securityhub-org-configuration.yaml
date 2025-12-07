@@ -121,7 +121,7 @@ Metadata:
 
 Parameters:
   pCISStandardVersion:
-    AllowedValues: [1.2.0, 1.4.0]
+    AllowedValues: [1.2.0, 1.4.0, 3.0.0]
     Default: 1.4.0
     Description: CIS Standard Version
     Type: String
@@ -194,7 +194,7 @@ Parameters:
     Description: Event rule role name for putting events on the home region event bus
     Type: String
   pPCIStandardVersion:
-    AllowedValues: [3.2.1]
+    AllowedValues: [3.2.1, 4.0.1]
     Default: 3.2.1
     Description: PCI Standard Version
     Type: String
@@ -729,11 +729,11 @@ Resources:
                 Action: events:PutEvents
                 Resource: !Sub arn:${AWS::Partition}:events:${AWS::Region}:${AWS::AccountId}:event-bus/default
 
-  rOrgDefaultEventBusPolicy: 
+  rOrgDefaultEventBusPolicy:
       Type: AWS::Events::EventBusPolicy
-      Properties: 
+      Properties:
           StatementId: "AllowOrgDefaultBusAccess"
-          Statement: 
+          Statement:
               Effect: "Allow"
               Principal: "*"
               Action: "events:PutEvents"
