@@ -195,7 +195,7 @@ Parameters:
     Type: String
   pPCIStandardVersion:
     AllowedValues: [3.2.1, 4.0.1]
-    Default: 3.2.1
+    Default: 4.0.1
     Description: PCI Standard Version
     Type: String
   pNISTStandardVersion:
